@@ -1,0 +1,14 @@
+Startet med en app som skal hjelpe meg med div ctf-oppgaver
+
+* 27.03.2026
+> Oppstart
+> Laget div funksjoner
+> Funksjoner:
+    Lese fil til array
+    Finne data i array
+    hex til ascii
+    ascii til hex
+    Telle antall oppføringer med gitt tekst
+    Om antall oppføringer er delelig med x
+
+> Kaller opp disse funksjonene for å gjøre en spesifikk oppgave i index.js
