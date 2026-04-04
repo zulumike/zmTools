@@ -1,4 +1,4 @@
-import { readFileToArray, findDataInArray, countOccurencesInString, isMultipleOf } from "./functions.js";
+import { readFileToArray, findDataInArray, countOccurencesInString, isMultipleOf, findIPv4Addresses, findIPv6Addresses } from "./functions.js";
 
 const readAsciiToArrayBtn = document.getElementById('readAsciiToArrayBtn');
 const fileInput = document.getElementById('fileInput');
@@ -18,7 +18,8 @@ searchBtn.addEventListener('click', () => {
 });
 
 customFunctionBtn.addEventListener('click', () => {
-    customFunctionCTF174();
+    // customFunctionCTF174();
+    customFunctionfindIPv4Addresses();
 });
 
 var fileArray = [];
@@ -53,4 +54,31 @@ function customFunctionCTF174() {
         // }
     }
     console.log(trueLines);
+}
+
+function customFunctionfindIPv4Addresses() {
+    console.log("Custom function executed!");
+    // Add your custom logic here
+    let trueLines = [];
+    for (let i = 0; i < fileArray.length; i++) {
+        const line = fileArray[i];
+        const ipv4Addresses = findIPv4Addresses(line);
+        if (ipv4Addresses.length > 0) {
+            trueLines.push(line);
+            console.log(i);
+            continue;
+        }
+    }
+    console.log(trueLines);
+    let trueLines2 = [];
+    for (let i = 0; i < trueLines.length; i++) {
+        const line = trueLines[i];
+        const ipv6Addresses = findIPv6Addresses(line);
+        if (ipv6Addresses.length > 0) {
+            trueLines2.push(line);
+            console.log(i);
+            continue;
+        }
+    }
+    console.log(trueLines2);
 }

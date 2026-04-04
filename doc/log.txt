@@ -12,3 +12,5 @@ Startet med en app som skal hjelpe meg med div ctf-oppgaver
     Om antall oppføringer er delelig med x
 
 > Kaller opp disse funksjonene for å gjøre en spesifikk oppgave i index.js
+
+> La til funksjon for å lete etter ip-adresser i fil

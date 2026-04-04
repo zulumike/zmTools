@@ -54,4 +54,16 @@ function isMultipleOf(number, divisor) { // Check if the number is a multiple of
     return number % divisor === 0;
 }
 
-export { hexToAscii, asciiToHex, readFileToArray, findDataInArray, countOccurencesInString, isMultipleOf };
+function findIPv4Addresses(string) {
+    const ipv4Regex = /(\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b)/g;
+    const matches = string.match(ipv4Regex);
+    return matches || [];
+}
+
+function findIPv6Addresses(string) {
+    const ipv6Regex = /((?:[a-fA-F0-9]{1,4}:){7}[a-fA-F0-9]{1,4}|(?:[a-fA-F0-9]{1,4}:){1,7}:|(?:[a-fA-F0-9]{1,4}:){1,6}:[a-fA-F0-9]{1,4}|(?:[a-fA-F0-9]{1,4}:){1,5}(?::[a-fA-F0-9]{1,4}){1,2}|(?:[a-fA-F0-9]{1,4}:){1,4}(?::[a-fA-F0-9]{1,4}){1,3}|(?:[a-fA-F0-9]{1,4}:){1,3}(?::[a-fA-F0-9]{1, 4}){1,4}|(?:[a-fA-F0-9]{1,4}:){1,2}(?::[a-fA-F0-9]{1,4}){1,5}|[a-fA-F0-9]{1,4}:(?:(?::[a-fA-F0-9]{1,4}){1,6})|:(?:(?::[a-fA-F0-9]{1,4}){1,7}|:))(?:(?:%[0-9a-zA-Z]+)?\b)/g;
+    const matches = string.match(ipv6Regex);
+    return matches || [];
+}
+
+export { hexToAscii, asciiToHex, readFileToArray, findDataInArray, countOccurencesInString, isMultipleOf, findIPv4Addresses, findIPv6Addresses };
